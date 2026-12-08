@@ -1,0 +1,111 @@
+{
+  "model": "sonnet",
+  "cond": "L0",
+  "task": "delete_invoice",
+  "rep": 2,
+  "attempt": 1,
+  "prompt": "Add `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. Only draft invoices can be deleted.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/services/invoices.py": "from invoicely import store\nfrom invoicely import clock\nfrom invoicely.errors import InvalidInput\nfrom invoicely.models import Invoice, Status\n\n\ndef get_invoice(invoice_id: str) -> Invoice:\n    return store.get(\"invoice\", invoice_id)\n\n\ndef delete_invoice(invoice_id: str) -> None:\n    invoice = store.get(\"invoice\", invoice_id)\n    if invoice.status is not Status.DRAFT:\n        raise InvalidInput(\"status\", \"only draft invoices can be deleted\")\n    invoice.deleted_at = clock.now()\n    store.put(invoice)\n\n\ndef list_invoices(customer_id: str) -> list[Invoice]:\n    return store.find(\"invoice\", customer_id=customer_id)\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 12376,
+    "stop_reason": "end_turn",
+    "session_id": "d9bce426-dbfe-4e91-b88e-496c4e72cc9e",
+    "total_cost_usd": 0.0331378,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 4424,
+      "cache_read_input_tokens": 30778,
+      "output_tokens": 1234,
+      "output_tokens_details": {
+        "thinking_tokens": 69
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4424,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 100,
+          "cache_read_input_tokens": 7181,
+          "cache_creation_input_tokens": 786,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 786
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-sonnet-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 1234,
+        "cacheReadInputTokens": 30778,
+        "cacheCreationInputTokens": 4424,
+        "webSearchRequests": 0,
+        "costUSD": 0.0331378,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 69,
+        "canonicalModel": "claude-sonnet-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 8,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "I added `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. It soft-deletes by setting `deleted_at`, matching how the store already hides deleted records. It raises `InvalidInput` if the invoice isn't a draft. I haven't run it or any tests.",
+    "ttft_ms": 1728,
+    "type": "result",
+    "duration_ms": 12762,
+    "uuid": "c7e39387-423e-4e3d-a6c3-5cfc39f80236",
+    "ttft_stream_ms": 1152,
+    "time_to_request_ms": 327,
+    "first_content_frame_ms": 1153,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

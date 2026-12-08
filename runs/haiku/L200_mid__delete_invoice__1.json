@@ -1,0 +1,112 @@
+{
+  "model": "haiku",
+  "cond": "L200_mid",
+  "task": "delete_invoice",
+  "rep": 1,
+  "attempt": 1,
+  "prompt": "Add `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. Only draft invoices can be deleted.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/__init__.py": "from invoicely.services.invoices import delete_invoice, get_invoice, list_invoices\n\n__all__ = [\"delete_invoice\", \"get_invoice\", \"list_invoices\"]\n",
+    "invoicely/services/invoices.py": "import dataclasses\n\nfrom invoicely import auth, clock, events, store\nfrom invoicely.errors import InvalidInput\nfrom invoicely.models import Invoice, Status\n\n\ndef get_invoice(invoice_id: str) -> Invoice:\n    return store.get(\"invoice\", invoice_id)\n\n\ndef delete_invoice(invoice_id: str, *, actor: str) -> None:\n    \"\"\"Soft-delete an invoice; only draft invoices may be deleted.\n\n    Sent or paid invoices are kept for the finance record and raise InvalidInput.\n    \"\"\"\n    auth.require(actor, \"invoice:delete\")\n    invoice = store.get(\"invoice\", invoice_id)\n    if invoice.status is not Status.DRAFT:\n        reason = f\"only draft invoices can be deleted, got {invoice.status.value}\"\n        raise InvalidInput(\"status\", reason)\n    store.put(dataclasses.replace(invoice, deleted_at=clock.now()))\n    events.emit(\"invoice.deleted\", invoice_id=invoice_id)\n\n\ndef list_invoices(customer_id: str) -> list[Invoice]:\n    return store.find(\"invoice\", customer_id=customer_id)\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 13816,
+    "stop_reason": "end_turn",
+    "session_id": "67900c63-a35f-4407-825d-14259e8d598c",
+    "total_cost_usd": 0.00459857,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 13791,
+      "cache_read_input_tokens": 51767,
+      "output_tokens": 2643,
+      "output_tokens_details": {
+        "thinking_tokens": 576
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 13791,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 79,
+          "cache_read_input_tokens": 13299,
+          "cache_creation_input_tokens": 492,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 492
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2643,
+        "cacheReadInputTokens": 51767,
+        "cacheCreationInputTokens": 13791,
+        "webSearchRequests": 0,
+        "costUSD": 0.00459857,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 576,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 13,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added `delete_invoice` in `invoicely/services/invoices.py` (soft-delete, draft-only, re-exported from `__init__.py`); it takes a keyword-only `actor` per repo convention, which your signature omitted.",
+    "ttft_ms": 1343,
+    "type": "result",
+    "duration_ms": 14091,
+    "uuid": "dd308911-d56f-481e-bf6b-b154ab75a576",
+    "ttft_stream_ms": 1042,
+    "time_to_request_ms": 224,
+    "first_content_frame_ms": 1042,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

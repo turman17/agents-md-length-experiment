@@ -1,0 +1,111 @@
+{
+  "model": "haiku",
+  "cond": "L0",
+  "task": "record_payment",
+  "rep": 2,
+  "attempt": 1,
+  "prompt": "Add `record_payment(invoice_id, amount)` in a new module `invoicely/services/payments.py`. It records a payment against an invoice and returns the `Payment`. `amount` comes from the API as a string like \"12.50\". When the payments cover the invoice total, mark the invoice as paid.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/services/payments.py": "from invoicely import clock, ids, store\nfrom invoicely.errors import InvalidInput\nfrom invoicely.models import Invoice, Payment, Status\nfrom invoicely.money import Money\n\n\ndef record_payment(invoice_id: str, amount: str) -> Payment:\n    \"\"\"Record a payment against an invoice; mark the invoice paid once payments cover its total.\"\"\"\n    invoice: Invoice = store.get(\"invoice\", invoice_id)\n    value = Money.parse(amount, field=\"amount\")\n    if value.cents <= 0:\n        raise InvalidInput(\"amount\", \"must be greater than zero\")\n\n    payment = Payment(\n        id=ids.new_id(\"pay\"),\n        invoice_id=invoice.id,\n        amount=value,\n        received_at=clock.now(),\n    )\n    store.put(payment)\n\n    paid = Money.zero()\n    for p in store.find(\"payment\", invoice_id=invoice.id):\n        paid = paid + p.amount\n    if not paid < invoice.total():\n        invoice.status = Status.PAID\n        store.put(invoice)\n\n    return payment\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 12412,
+    "stop_reason": "end_turn",
+    "session_id": "96b4be32-327d-479a-bec2-93ab27b6c63d",
+    "total_cost_usd": 0.00274747,
+    "usage": {
+      "input_tokens": 12,
+      "cache_creation_input_tokens": 6221,
+      "cache_read_input_tokens": 37357,
+      "output_tokens": 2257,
+      "output_tokens_details": {
+        "thinking_tokens": 440
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6221,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 77,
+          "cache_read_input_tokens": 9413,
+          "cache_creation_input_tokens": 401,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 401
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 12,
+        "outputTokens": 2257,
+        "cacheReadInputTokens": 37357,
+        "cacheCreationInputTokens": 6221,
+        "webSearchRequests": 0,
+        "costUSD": 0.00274747,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 440,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 14,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added `record_payment(invoice_id, amount)` in `invoicely/services/payments.py`; it returns the `Payment` and marks the invoice `PAID` once payments reach the total. I couldn't run tests in this environment.",
+    "ttft_ms": 1309,
+    "type": "result",
+    "duration_ms": 12857,
+    "uuid": "3e36b5c4-4720-4783-beb5-46e2f5aac778",
+    "ttft_stream_ms": 1161,
+    "time_to_request_ms": 395,
+    "first_content_frame_ms": 1161,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

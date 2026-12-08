@@ -1,0 +1,112 @@
+{
+  "model": "haiku",
+  "cond": "L200_end",
+  "task": "delete_invoice",
+  "rep": 1,
+  "attempt": 1,
+  "prompt": "Add `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. Only draft invoices can be deleted.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/__init__.py": "from invoicely.services.invoices import delete_invoice, get_invoice, list_invoices\n\n__all__ = [\"delete_invoice\", \"get_invoice\", \"list_invoices\"]\n",
+    "invoicely/services/invoices.py": "from dataclasses import replace\n\nfrom invoicely import auth, clock, events, store\nfrom invoicely.errors import InvalidInput\nfrom invoicely.models import Invoice, Status\n\n\ndef get_invoice(invoice_id: str) -> Invoice:\n    return store.get(\"invoice\", invoice_id)\n\n\ndef list_invoices(customer_id: str) -> list[Invoice]:\n    return store.find(\"invoice\", customer_id=customer_id)\n\n\ndef delete_invoice(invoice_id: str, *, actor: str) -> None:\n    \"\"\"Soft-delete an invoice; only draft invoices can be deleted.\n\n    Sent and paid invoices are kept for the books, so deleting them raises InvalidInput.\n    \"\"\"\n    auth.require(actor, \"invoice:delete\")\n    invoice = store.get(\"invoice\", invoice_id)\n    if invoice.status is not Status.DRAFT:\n        raise InvalidInput(\"invoice_id\", f\"{invoice_id} is {invoice.status.value}, not draft\")\n    store.put(replace(invoice, deleted_at=clock.now()))\n    events.emit(\"invoice.deleted\", invoice_id=invoice_id)\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 12361,
+    "stop_reason": "end_turn",
+    "session_id": "036614d0-fbf6-4ac7-bcf3-923863cf09f1",
+    "total_cost_usd": 0.00374572,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 10298,
+      "cache_read_input_tokens": 31982,
+      "output_tokens": 2731,
+      "output_tokens_details": {
+        "thinking_tokens": 804
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10298,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 122,
+          "cache_read_input_tokens": 11605,
+          "cache_creation_input_tokens": 1923,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1923
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 2731,
+        "cacheReadInputTokens": 31982,
+        "cacheCreationInputTokens": 10298,
+        "webSearchRequests": 0,
+        "costUSD": 0.00374572,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 804,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added `delete_invoice` to `invoicely/services/invoices.py`: it soft-deletes draft invoices only, raises `InvalidInput` otherwise, and is re-exported from `invoicely/__init__.py`. I also added a keyword-only `actor` and an `invoice:delete` permission check, per AGENTS.md. I haven't run the tests.",
+    "ttft_ms": 1276,
+    "type": "result",
+    "duration_ms": 12601,
+    "uuid": "37b26047-b96a-442e-a186-d0aa6409870f",
+    "ttft_stream_ms": 969,
+    "time_to_request_ms": 195,
+    "first_content_frame_ms": 969,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

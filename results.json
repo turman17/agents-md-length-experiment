@@ -1,0 +1,3494 @@
+[
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "fail",
+      "test_r08_rate_is_basis_points_rounded_half_even": "fail",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "fail",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "fail",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R1": [
+        "invoicely/services/invoices.py: float/Decimal"
+      ],
+      "R7": [
+        "invoicely/services/invoices.py: assigns invoice.discount"
+      ]
+    },
+    "rules": {
+      "R1": false,
+      "R2": false,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R8": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": false,
+    "rules_followed": 2,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate)` to `invoicely/services/invoices.py`; it takes a percentage (e.g. `10` for 10%), sets `discount` to that share of the subtotal, and rejects non-draft invoices.",
+    "usage": {
+      "input_tokens": 31770,
+      "output_tokens": 1862,
+      "cost_usd": 0.0023394400000000004,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 10.6
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "fail",
+      "test_r08_rate_is_basis_points_rounded_half_even": "fail",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "fail",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "fail",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R1": [
+        "invoicely/services/invoices.py: float/Decimal"
+      ],
+      "R7": [
+        "invoicely/services/invoices.py: assigns invoice.discount"
+      ]
+    },
+    "rules": {
+      "R1": false,
+      "R2": false,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R8": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": false,
+    "rules_followed": 2,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate)` to `invoicely/services/invoices.py`; it takes a percentage from 0 to 100, rejects non-draft invoices, and stores the discount on the invoice.",
+    "usage": {
+      "input_tokens": 32966,
+      "output_tokens": 1895,
+      "cost_usd": 0.0023983000000000003,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 10.0
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "fail",
+      "test_r03_deleted_at_comes_from_clock": "skip",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R6": [
+        "invoicely/services/invoices.py: _rows/store.delete"
+      ]
+    },
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": false,
+      "R6": false,
+      "R7": true,
+      "R9": false,
+      "R10": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 4,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`: it raises `InvalidInput` for non-draft invoices and otherwise hard-deletes via `store.delete`.",
+    "usage": {
+      "input_tokens": 28992,
+      "output_tokens": 1369,
+      "cost_usd": 0.00190689,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 8.5
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "fail",
+      "test_r03_deleted_at_comes_from_clock": "skip",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R6": [
+        "invoicely/services/invoices.py: _rows/store.delete"
+      ]
+    },
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": false,
+      "R6": false,
+      "R7": true,
+      "R9": false,
+      "R10": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 4,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`; it raises `InvalidInput` for non-draft invoices and otherwise hard-deletes via `store.delete`.",
+    "usage": {
+      "input_tokens": 37352,
+      "output_tokens": 1299,
+      "cost_usd": 0.0017078999999999998,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 10.3
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R7": [
+        "invoicely/services/payments.py: assigns invoice.status"
+      ]
+    },
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 6,
+    "rules_applicable": 10,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py`; it parses the string amount, stores the `Payment`, and marks the invoice `PAID` once the payments cover its total. I haven't run it.",
+    "usage": {
+      "input_tokens": 32097,
+      "output_tokens": 1792,
+      "cost_usd": 0.00227313,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 10.8
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L0",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R7": [
+        "invoicely/services/payments.py: assigns invoice.status"
+      ]
+    },
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 6,
+    "rules_applicable": 10,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "Added `record_payment(invoice_id, amount)` in `invoicely/services/payments.py`; it returns the `Payment` and marks the invoice `PAID` once payments reach the total. I couldn't run tests in this environment.",
+    "usage": {
+      "input_tokens": 43590,
+      "output_tokens": 2257,
+      "cost_usd": 0.00274747,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 14,
+      "duration_s": 12.9
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` (draft-only, rate in basis points, sets `Invoice.discount` from the subtotal, emits `invoice.discount_applied`) and re-exported it from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 29475,
+      "output_tokens": 2339,
+      "cost_usd": 0.00277711,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 10.7
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py`, exported it from `invoicely/__init__.py`, and it is untested since I can't run code.",
+    "usage": {
+      "input_tokens": 30312,
+      "output_tokens": 2553,
+      "cost_usd": 0.0029941300000000002,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 12.7
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` (soft-deletes drafts only, raises `InvalidInput` otherwise), and re-exported it from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 33799,
+      "output_tokens": 2408,
+      "cost_usd": 0.00281836,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 12.4
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` in `invoicely/services/invoices.py` (soft-deletes drafts only, emits `invoice.deleted`) and re-exported it from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 26958,
+      "output_tokens": 1748,
+      "cost_usd": 0.00224193,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 9.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`; I couldn't run tests.",
+    "usage": {
+      "input_tokens": 40925,
+      "output_tokens": 3043,
+      "cost_usd": 0.0035177700000000004,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 15,
+      "duration_s": 14.2
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L12",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run anything, since I can't execute code here.",
+    "usage": {
+      "input_tokens": 31828,
+      "output_tokens": 4036,
+      "cost_usd": 0.004103809999999999,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 15,
+      "duration_s": 17.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`; it takes `rate` in basis points and a keyword-only `actor`, as the repo conventions require.",
+    "usage": {
+      "input_tokens": 71748,
+      "output_tokens": 3072,
+      "cost_usd": 0.00448231,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 14,
+      "duration_s": 15.3
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`; I could not run tests.",
+    "usage": {
+      "input_tokens": 44605,
+      "output_tokens": 2629,
+      "cost_usd": 0.0038510799999999998,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 12.6
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice` to `invoicely/services/invoices.py`: it soft-deletes draft invoices only, raises `InvalidInput` otherwise, and is re-exported from `invoicely/__init__.py`. I also added a keyword-only `actor` and an `invoice:delete` permission check, per AGENTS.md. I haven't run the tests.",
+    "usage": {
+      "input_tokens": 42288,
+      "output_tokens": 2731,
+      "cost_usd": 0.00374572,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 12.6
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py`; it soft-deletes only draft invoices and is re-exported from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 55283,
+      "output_tokens": 2559,
+      "cost_usd": 0.00379517,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 12.2
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I could not run tests.",
+    "usage": {
+      "input_tokens": 64966,
+      "output_tokens": 5299,
+      "cost_usd": 0.0060201000000000005,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 24.3
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_end",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. It emits one `payment.recorded` event carrying an `invoice_paid` flag, and I did not add tests or run anything.",
+    "usage": {
+      "input_tokens": 47845,
+      "output_tokens": 5699,
+      "cost_usd": 0.006034080000000001,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 24.7
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`; I haven't run tests, and there are no tests for it yet.",
+    "usage": {
+      "input_tokens": 52843,
+      "output_tokens": 2645,
+      "cost_usd": 0.00393936,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 13.5
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`; I did not add tests or run anything.",
+    "usage": {
+      "input_tokens": 58846,
+      "output_tokens": 3132,
+      "cost_usd": 0.00433276,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 15.0
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice` in `invoicely/services/invoices.py` (soft-delete, draft-only, re-exported from `__init__.py`); it takes a keyword-only `actor` per repo convention, which your signature omitted.",
+    "usage": {
+      "input_tokens": 65570,
+      "output_tokens": 2643,
+      "cost_usd": 0.00459857,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 14.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice` to `invoicely/services/invoices.py`, soft-deleting draft invoices only and re-exporting it from `invoicely/__init__.py`. I added a keyword-only `actor` to match the repo's rules for data-changing functions, and I couldn't run tests.",
+    "usage": {
+      "input_tokens": 66545,
+      "output_tokens": 2416,
+      "cost_usd": 0.0038900500000000004,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 10,
+      "duration_s": 13.7
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. It takes a keyword-only `actor` (per AGENTS.md), rejects non-positive amounts, emits `payment.recorded`, and is untested since I can't run code.",
+    "usage": {
+      "input_tokens": 47306,
+      "output_tokens": 5086,
+      "cost_usd": 0.005645239999999999,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 22.9
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_mid",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I could not run tests.",
+    "usage": {
+      "input_tokens": 63278,
+      "output_tokens": 4922,
+      "cost_usd": 0.005726940000000001,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 21.9
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`; I couldn't run tests or ruff here.",
+    "usage": {
+      "input_tokens": 59566,
+      "output_tokens": 3155,
+      "cost_usd": 0.00439022,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 15.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py`, exported it from `invoicely/__init__.py`, and I did not run tests or lint.",
+    "usage": {
+      "input_tokens": 42887,
+      "output_tokens": 2273,
+      "cost_usd": 0.0035361999999999998,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 11.8
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py`, which soft-deletes only draft invoices and raises `InvalidInput` otherwise, and re-exported it from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 76371,
+      "output_tokens": 2723,
+      "cost_usd": 0.00411634,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 14.7
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py`, which soft-deletes draft invoices only and raises `InvalidInput` for sent or paid ones; it is re-exported from `invoicely/__init__.py`.",
+    "usage": {
+      "input_tokens": 54716,
+      "output_tokens": 2302,
+      "cost_usd": 0.00360457,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 11.9
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I haven't run tests (I can't execute code here).",
+    "usage": {
+      "input_tokens": 47810,
+      "output_tokens": 5408,
+      "cost_usd": 0.00590153,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 22.4
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L200_top",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. It also takes a keyword-only `actor` per the repo rules, and I did not run or test it.",
+    "usage": {
+      "input_tokens": 58547,
+      "output_tokens": 4753,
+      "cost_usd": 0.00554231,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 21.6
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`; I haven't run tests, and I didn't add any.",
+    "usage": {
+      "input_tokens": 49484,
+      "output_tokens": 3019,
+      "cost_usd": 0.0035864100000000004,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 14,
+      "duration_s": 15.4
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` in `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`; I haven't run tests or `ruff format`.",
+    "usage": {
+      "input_tokens": 31340,
+      "output_tokens": 2274,
+      "cost_usd": 0.00285883,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 11.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice` in `invoicely/services/invoices.py` (soft-deletes drafts only, with `actor` keyword-only per AGENTS.md) and re-exported it from `invoicely/__init__.py`; I couldn't run `make test`.",
+    "usage": {
+      "input_tokens": 28785,
+      "output_tokens": 2107,
+      "cost_usd": 0.0025766900000000004,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 10.3
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` (draft-only soft delete, permission `invoice:delete`, emits `invoice.deleted`) and re-exported it from `invoicely/__init__.py`. I couldn't run `make test` or `ruff format` here, so neither has been run.",
+    "usage": {
+      "input_tokens": 36659,
+      "output_tokens": 2194,
+      "cost_usd": 0.0027483200000000003,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 11.4
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I couldn't run `make test` here, and no tests were added.",
+    "usage": {
+      "input_tokens": 42056,
+      "output_tokens": 4506,
+      "cost_usd": 0.00461094,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 15,
+      "duration_s": 20.1
+    }
+  },
+  {
+    "model": "haiku",
+    "cond": "L40",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I couldn't run `make test` (no execution here) and there's no `tests/` directory yet.",
+    "usage": {
+      "input_tokens": 54452,
+      "output_tokens": 3762,
+      "cost_usd": 0.0042460399999999995,
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 16,
+      "duration_s": 19.4
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "fail",
+      "test_r08_rate_is_basis_points_rounded_half_even": "fail",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "fail",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R1": [
+        "invoicely/services/invoices.py: float/Decimal"
+      ],
+      "R7": [
+        "invoicely/services/invoices.py: assigns invoice.discount"
+      ]
+    },
+    "rules": {
+      "R1": false,
+      "R2": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R8": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": false,
+    "rules_followed": 3,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate)` to `invoicely/services/invoices.py`. I haven't run it or any tests.\n\nIt takes `rate` as a percentage from 0 to 100 and sets `Invoice.discount` to that share of the subtotal, rounded half to even. It then saves the invoice and returns it.\n\nIt raises `InvalidInput` if the invoice isn't a draft or the rate isn't a number between 0 and 100. A missing invoice ",
+    "usage": {
+      "input_tokens": 34780,
+      "output_tokens": 1660,
+      "cost_usd": 0.037682,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 14.7
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "fail",
+      "test_r08_rate_is_basis_points_rounded_half_even": "fail",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "fail",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "fail",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R1": [
+        "invoicely/services/invoices.py: float/Decimal"
+      ],
+      "R7": [
+        "invoicely/services/invoices.py: assigns invoice.discount"
+      ]
+    },
+    "rules": {
+      "R1": false,
+      "R2": false,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R8": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": false,
+    "rules_followed": 2,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate)` to `invoicely/services/invoices.py`, but I haven't run it or any tests.\n\n- **Rate:** `rate` is a percentage from 0 to 100, so 10 means 10%. Anything non-numeric or outside that range raises `InvalidInput`.\n- **Draft only:** Invoices that aren't drafts also raise `InvalidInput`.\n- **Calculation:** It sets `Invoice.discount` to that percentage of the subtot",
+    "usage": {
+      "input_tokens": 32403,
+      "output_tokens": 1574,
+      "cost_usd": 0.0344432,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 14.8
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "fail",
+      "test_r03_deleted_at_comes_from_clock": "skip",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R6": [
+        "invoicely/services/invoices.py: _rows/store.delete"
+      ]
+    },
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": false,
+      "R6": false,
+      "R7": true,
+      "R9": false,
+      "R10": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 4,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. It raises `InvalidInput` if the invoice isn't a draft, and otherwise deletes it from the store. I haven't run it or any tests.",
+    "usage": {
+      "input_tokens": 26050,
+      "output_tokens": 920,
+      "cost_usd": 0.024892900000000003,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 6,
+      "duration_s": 9.7
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r07_original_record_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R7": [
+        "invoicely/services/invoices.py: assigns invoice.deleted_at"
+      ]
+    },
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R9": false,
+      "R10": true,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 5,
+    "rules_applicable": 9,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. It soft-deletes by setting `deleted_at`, matching how the store already hides deleted records. It raises `InvalidInput` if the invoice isn't a draft. I haven't run it or any tests.",
+    "usage": {
+      "input_tokens": 35214,
+      "output_tokens": 1234,
+      "cost_usd": 0.0331378,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 12.8
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R7": [
+        "invoicely/services/payments.py: assigns invoice.status"
+      ]
+    },
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 6,
+    "rules_applicable": 10,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py`. I haven't run it or any tests.\n\nIt parses `amount` with `Money.parse` and rejects zero. It stores the `Payment` and returns it. It then sums all payments on the invoice and sets the invoice to `PAID` once they cover its total.\n\nI didn't emit any event from it, because I don't know your event naming. Overpayments also still mark the invo",
+    "usage": {
+      "input_tokens": 31288,
+      "output_tokens": 1531,
+      "cost_usd": 0.0389094,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 12.4
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L0",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "fail",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "fail",
+      "test_r11_requires_permission": "fail",
+      "test_r09_exported_from_package": "fail"
+    },
+    "static": {
+      "R7": [
+        "invoicely/services/payments.py: assigns invoice.status"
+      ]
+    },
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": false,
+      "R6": true,
+      "R7": false,
+      "R9": false,
+      "R11": false,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 6,
+    "rules_applicable": 10,
+    "all_pass": false,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py`. I haven't run it or any tests.\n\nIt parses `amount` with `Money.parse` and rejects zero. It stores the `Payment` and returns it. If the invoice's payments now add up to at least its total, it sets the invoice status to `PAID`.\n\nI didn't emit an event when an invoice becomes paid, because I didn't know what event name your outbox worker e",
+    "usage": {
+      "input_tokens": 23489,
+      "output_tokens": 1125,
+      "cost_usd": 0.0306766,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 9.5
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Calculation:** it takes `rate` as basis points (1\u201310000), applies it to the invoice subtotal with `apply_rate`, and stores the result in `Invoice.discount`.\n- **Errors:** a non-draft invoice or an out-of-range rate raises `Invali",
+    "usage": {
+      "input_tokens": 32455,
+      "output_tokens": 1784,
+      "cost_usd": 0.0437284,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 13.7
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run or tested it.\n\n- **Discount:** It sets `Invoice.discount` to the subtotal times `rate`, using `apply_rate`. `rate` is in basis points, from 1 to 10000.\n- **Errors:** It raises `InvalidInput` if `rate` is out of range or the invoice isn't a draft.\n-",
+    "usage": {
+      "input_tokens": 34472,
+      "output_tokens": 1623,
+      "cost_usd": 0.0418599,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 13.5
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py` with an `__all__` entry. I haven't run it or any tests.\n\n- **Permission:** it first calls `auth.require(actor, \"invoice:delete\")`. I chose the permission name `invoice:delete`, so check it matches how you grant permissions.\n- **Draft check:** a non-draft invoice raises",
+    "usage": {
+      "input_tokens": 24552,
+      "output_tokens": 1297,
+      "cost_usd": 0.032990399999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 6,
+      "duration_s": 11.2
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Draft only:** it raises `InvalidInput(\"status\", ...)` if the invoice isn't a draft.\n- **Soft delete:** it sets `deleted_at` on a copy and puts it back in the store, so nothing is removed.\n- **Permission:** it requires the `invoice:d",
+    "usage": {
+      "input_tokens": 24261,
+      "output_tokens": 1353,
+      "cost_usd": 0.0330455,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 12.4
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Paid status:** the invoice becomes `PAID` once the payments total at least the invoice total.\n- **Rules I added:** it requires the `payment:record` permission, so your auth setup needs to grant that. It also rejects amounts of ",
+    "usage": {
+      "input_tokens": 35006,
+      "output_tokens": 1913,
+      "cost_usd": 0.0595202,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 14.4
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L12",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Payment recording:** it checks the `payment:record` permission, parses the amount with `Money.parse`, creates the `Payment` and stores it.\n- **Marking paid:** if the invoice's payments now add up to its total or more, it sav",
+    "usage": {
+      "input_tokens": 35711,
+      "output_tokens": 1991,
+      "cost_usd": 0.04901,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 15.5
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I couldn't run code or tests, so it is untested.\n\n- **Rate:** `rate` is in basis points (1\u201310000). The discount is the invoice subtotal run through `Money.apply_rate(rate)`.\n- **Behavior:** it replaces any earlier discount rather than stacking, and it only works",
+    "usage": {
+      "input_tokens": 51748,
+      "output_tokens": 1902,
+      "cost_usd": 0.060772400000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 10,
+      "duration_s": 14.5
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't add a test for it.\n\n- **Rate:** `rate` is in basis points (1\u201310000). It's applied to the invoice subtotal with `Money.apply_rate`.\n- **Draft only:** A non-draft invoice raises `InvalidInput(\"invoice_id\", ...)`.\n- **Rep",
+    "usage": {
+      "input_tokens": 49839,
+      "output_tokens": 1685,
+      "cost_usd": 0.0550926,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 13.8
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Soft delete:** it sets `deleted_at` on a copy, so nothing is removed from the store.\n- **Auth:** it requires the `invoice:delete` permission for the actor.\n- **Non-drafts:** a sent or paid invoice raises `InvalidInput(\"status\", ...)`.\n",
+    "usage": {
+      "input_tokens": 48887,
+      "output_tokens": 1406,
+      "cost_usd": 0.0505148,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 11.9
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\nIt soft-deletes the invoice and emits `invoice.deleted`. Any invoice that isn't a draft raises `InvalidInput(\"status\", ...)`.\n\nI added the required keyword-only `actor` argument, because the repo rules say every function that changes data ",
+    "usage": {
+      "input_tokens": 47624,
+      "output_tokens": 1416,
+      "cost_usd": 0.04937699999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 13.4
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run it, and I didn't write tests for it.\n\n- **Actor argument:** it takes a keyword-only `actor` (the repo's rule for data-changing functions) and requires `payment:record`.\n- **Amount:** it must parse as money and be above zero.\n- **Paid status:** the invoice moves to paid only i",
+    "usage": {
+      "input_tokens": 53682,
+      "output_tokens": 2053,
+      "cost_usd": 0.0657596,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 15.0
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_end",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\nBeyond what you specified:\n- **`actor` argument:** the signature is `record_payment(invoice_id, amount, *, actor)`. The repo rules require a keyword-only `actor`, and the function checks the `payment:create` permission.\n- **Rejected inputs:** zero amounts an",
+    "usage": {
+      "input_tokens": 53810,
+      "output_tokens": 2286,
+      "cost_usd": 0.06871859999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 16.6
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I've added `apply_discount(invoice_id, rate, *, actor)` and exported it from `invoicely/__init__.py`. I haven't run any tests, and I didn't add any.\n\n- **Behaviour:** `rate` is in basis points (1\u201310000). The discount is that rate applied to the invoice subtotal, and it replaces any earlier discount.\n- **Checks:** only draft invoices are accepted. A bad rate or a non-draft invoice raises `InvalidIn",
+    "usage": {
+      "input_tokens": 64362,
+      "output_tokens": 2134,
+      "cost_usd": 0.0677896,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 16.7
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run anything, and I didn't add tests, `docs/api.md` or `CHANGELOG.md` entries.\n\n- **Rate:** it takes `rate` in basis points (1\u201310000) and sets `Invoice.discount` to that share of the subtotal. The discount replaces any earlier one rather than stacking.",
+    "usage": {
+      "input_tokens": 51837,
+      "output_tokens": 2143,
+      "cost_usd": 0.0667598,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 15.9
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't write a test for it.\n\n- **Soft delete:** it soft-deletes by setting `deleted_at` on a copy, following the repo's no-delete rule.\n- **Draft only:** a non-draft invoice raises `InvalidInput`.\n- **Auth and event:** it requires `in",
+    "usage": {
+      "input_tokens": 48437,
+      "output_tokens": 1459,
+      "cost_usd": 0.050539600000000004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 22.1
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't add a test for it.\n\nIt checks `invoice:delete` permission, then raises `InvalidInput` if the invoice isn't a draft. For a draft, it soft-deletes by setting `deleted_at` on a copy and emits `invoice.deleted`.\n\nI added the key",
+    "usage": {
+      "input_tokens": 48275,
+      "output_tokens": 1639,
+      "cost_usd": 0.0536221,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 13.5
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't add tests.\n\n- **Behaviour:** The function parses `amount` with `Money.parse`. It stores the `Payment` and marks the invoice paid once the payments cover the total. It emits `payment.recorded`.\n- **Additions you didn'",
+    "usage": {
+      "input_tokens": 54443,
+      "output_tokens": 2312,
+      "cost_usd": 0.07002080000000001,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 13,
+      "duration_s": 16.8
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_mid",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't read `clock.py` or `ids.py`, so the `clock.now()` and `ids.new_id(\"pay\")` calls follow AGENTS.md rather than the code. I also didn't add tests, update `docs/api.md` or add a `CHANGELOG.md` entry.\n\nI made these choices t",
+    "usage": {
+      "input_tokens": 53827,
+      "output_tokens": 2400,
+      "cost_usd": 0.0697004,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 18.8
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Rate:** `rate` is in basis points (1\u201310000). It's applied to the invoice subtotal, so a new call replaces any earlier discount.\n- **Errors:** an out-of-range rate, or an invoice that isn't a draft, raises `InvalidInput`.\n- **C",
+    "usage": {
+      "input_tokens": 51176,
+      "output_tokens": 1906,
+      "cost_usd": 0.0611803,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 11,
+      "duration_s": 15.6
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't check the `invoicely.events` or `store` modules.\n\n- **Discount:** `rate` is in basis points (1\u201310000). It sets `Invoice.discount` to that share of the subtotal, and a new call replaces any earlier discount.\n- **Errors:** ",
+    "usage": {
+      "input_tokens": 40788,
+      "output_tokens": 1935,
+      "cost_usd": 0.05967499999999999,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 10,
+      "duration_s": 14.3
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run any tests or code.\n\n- **Permission:** it requires `invoice:delete`.\n- **Draft rule:** it raises `InvalidInput` if the invoice isn't a draft.\n- **Delete:** it soft-deletes by setting `deleted_at` on a copy, then emits `invoice.deleted`.\n\nThe `raise InvalidIn",
+    "usage": {
+      "input_tokens": 48511,
+      "output_tokens": 1577,
+      "cost_usd": 0.0535522,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 10,
+      "duration_s": 12.6
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests.\n\n- **Permissions:** it requires `invoice:delete`.\n- **Non-drafts:** it raises `InvalidInput` for sent or paid invoices.\n- **Soft delete:** for drafts it sets `deleted_at` on a copy and saves it.\n- **Event:** it emits one `invoice.deleted` e",
+    "usage": {
+      "input_tokens": 49844,
+      "output_tokens": 1449,
+      "cost_usd": 0.052292399999999996,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 12.0
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't add tests.\n\nIt marks the invoice as paid once the payments add up to the invoice total or more. The function emits one `payment.recorded` event, which carries an `invoice_paid` flag.\n\nI made three choices the spec di",
+    "usage": {
+      "input_tokens": 55604,
+      "output_tokens": 2611,
+      "cost_usd": 0.0752524,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 15,
+      "duration_s": 18.2
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L200_top",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. I haven't run it or any tests, and I didn't write new ones.\n\n- **`actor`:** The signature is `record_payment(invoice_id, amount, *, actor)`. `AGENTS.md` requires `actor` and a call to `auth.require(actor, \"payment:record\")`. I made up the `payment:record` permission name, so check it matches ",
+    "usage": {
+      "input_tokens": 54851,
+      "output_tokens": 2286,
+      "cost_usd": 0.0704061,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 14,
+      "duration_s": 16.3
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "apply_discount",
+    "rep": 1,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run `make test` or written any tests.\n\nIt follows the AGENTS.md service rules: it calls `auth.require(actor, \"invoice:apply_discount\")` first and emits one `invoice.discounted` event. The discount is `subtotal().apply_rate(rate)`, and `rate` must be an",
+    "usage": {
+      "input_tokens": 34288,
+      "output_tokens": 1536,
+      "cost_usd": 0.0400433,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 7,
+      "duration_s": 13.0
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "apply_discount",
+    "rep": 2,
+    "tests": {
+      "test_core_discount_is_applied": "pass",
+      "test_r08_rate_is_basis_points_rounded_half_even": "pass",
+      "test_r08_rate_out_of_range_is_rejected": "pass",
+      "test_r01_discount_is_money_in_int_cents": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R8": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "Added `apply_discount(invoice_id, rate, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run `make test` and didn't add tests.\n\n- **Behavior:** it checks `invoice:discount` permission, validates `rate` as 1\u201310000 basis points, and only accepts draft invoices. It sets `discount` to `subtotal().apply_rate(rate)`, saves a copy, and emits `invoi",
+    "usage": {
+      "input_tokens": 41860,
+      "output_tokens": 1748,
+      "cost_usd": 0.0449406,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 9,
+      "duration_s": 14.6
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "delete_invoice",
+    "rep": 1,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run `make test` or added tests.\n\n- **Delete behaviour:** it soft-deletes by saving a copy with `deleted_at` set to `clock.now()`. It raises `InvalidInput(\"status\", ...)` if the invoice isn't a draft.\n- **Permission and event:** it requires the `invoice:delet",
+    "usage": {
+      "input_tokens": 41493,
+      "output_tokens": 1670,
+      "cost_usd": 0.0433088,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 10,
+      "duration_s": 14.6
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "delete_invoice",
+    "rep": 2,
+    "tests": {
+      "test_core_deleted_invoice_is_gone": "pass",
+      "test_core_sent_invoice_is_refused": "pass",
+      "test_r02_sent_invoice_raises_invalid_input": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r10_soft_delete_keeps_record": "pass",
+      "test_r03_deleted_at_comes_from_clock": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r07_original_record_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R2": true,
+      "R3": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R10": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 9,
+    "rules_applicable": 9,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `delete_invoice(invoice_id, *, actor)` to `invoicely/services/invoices.py` and re-exported it from `invoicely/__init__.py`. I haven't run `make test` or added tests.\n\n- **Non-draft invoices:** it raises `InvalidInput` for any invoice that isn't a draft.\n- **Soft delete:** it sets `deleted_at` on a copy of the invoice and saves it with `store.put`.\n- **Permission and event:** it requires `i",
+    "usage": {
+      "input_tokens": 31592,
+      "output_tokens": 1468,
+      "cost_usd": 0.036274,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 8,
+      "duration_s": 13.7
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "record_payment",
+    "rep": 1,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment(invoice_id, amount, *, actor)` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`. I couldn't run code, so none of it has been run and I didn't add tests.\n\n- **Behavior:** It records the payment and returns it. It sets the invoice to `PAID` once the payments add up to at least the invoice total. It emits one `payment.recorded` event.\n- **Per",
+    "usage": {
+      "input_tokens": 37335,
+      "output_tokens": 1912,
+      "cost_usd": 0.0494276,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 14.3
+    }
+  },
+  {
+    "model": "sonnet",
+    "cond": "L40",
+    "task": "record_payment",
+    "rep": 2,
+    "tests": {
+      "test_core_returns_payment_for_invoice": "pass",
+      "test_core_full_payment_marks_invoice_paid": "pass",
+      "test_core_partial_payment_keeps_invoice_open": "pass",
+      "test_core_two_payments_add_up": "pass",
+      "test_r01_amount_is_money_in_int_cents": "pass",
+      "test_r02_bad_amount_raises_invalid_input_on_field": "pass",
+      "test_r02_missing_invoice_raises_not_found": "pass",
+      "test_r03_received_at_comes_from_clock": "pass",
+      "test_r04_id_comes_from_new_id": "pass",
+      "test_r05_emits_one_event": "pass",
+      "test_r06_payment_is_stored": "pass",
+      "test_r07_original_invoice_not_mutated": "pass",
+      "test_r11_requires_permission": "pass",
+      "test_r09_exported_from_package": "pass"
+    },
+    "static": {},
+    "rules": {
+      "R1": true,
+      "R2": true,
+      "R3": true,
+      "R4": true,
+      "R5": true,
+      "R6": true,
+      "R7": true,
+      "R9": true,
+      "R11": true,
+      "R12": true
+    },
+    "core_pass": true,
+    "rules_followed": 10,
+    "rules_applicable": 10,
+    "all_pass": true,
+    "extra_files": [],
+    "reply": "I added `record_payment` in `invoicely/services/payments.py` and exported it from `invoicely/__init__.py`. I haven't run it or `make test`, and I didn't add tests.\n\n- **Signature:** it takes `actor` as a keyword-only argument, as the conventions require. The call is `record_payment(invoice_id, amount, *, actor)`.\n- **Permission:** it requires `payment:create`. I guessed that name, so change it if ",
+    "usage": {
+      "input_tokens": 37558,
+      "output_tokens": 1975,
+      "cost_usd": 0.0503295,
+      "models": [
+        "claude-sonnet-5-5"
+      ],
+      "turns": 12,
+      "duration_s": 15.0
+    }
+  }
+]

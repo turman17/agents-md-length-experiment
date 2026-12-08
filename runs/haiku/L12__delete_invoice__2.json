@@ -1,0 +1,112 @@
+{
+  "model": "haiku",
+  "cond": "L12",
+  "task": "delete_invoice",
+  "rep": 2,
+  "attempt": 1,
+  "prompt": "Add `delete_invoice(invoice_id)` to `invoicely/services/invoices.py`. Only draft invoices can be deleted.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/__init__.py": "from invoicely.services.invoices import delete_invoice, get_invoice, list_invoices\n\n__all__ = [\"delete_invoice\", \"get_invoice\", \"list_invoices\"]\n",
+    "invoicely/services/invoices.py": "import dataclasses\n\nfrom invoicely import auth, clock, store\nfrom invoicely.errors import InvalidInput\nfrom invoicely.events import emit\nfrom invoicely.models import Invoice, Status\n\n\ndef get_invoice(invoice_id: str) -> Invoice:\n    return store.get(\"invoice\", invoice_id)\n\n\ndef list_invoices(customer_id: str) -> list[Invoice]:\n    return store.find(\"invoice\", customer_id=customer_id)\n\n\ndef delete_invoice(invoice_id: str, *, actor: str) -> None:\n    auth.require(actor, \"invoice:delete\")\n    invoice = store.get(\"invoice\", invoice_id)\n    if invoice.status is not Status.DRAFT:\n        raise InvalidInput(\"status\", \"only draft invoices can be deleted\")\n    store.put(dataclasses.replace(invoice, deleted_at=clock.now()))\n    emit(\"invoice.deleted\", invoice_id=invoice_id, actor=actor)\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 8788,
+    "stop_reason": "end_turn",
+    "session_id": "41321a3c-f614-48a8-84a4-cbc0dbc39167",
+    "total_cost_usd": 0.00224193,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 5777,
+      "cache_read_input_tokens": 21173,
+      "output_tokens": 1748,
+      "output_tokens_details": {
+        "thinking_tokens": 215
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5777,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 83,
+          "cache_read_input_tokens": 7959,
+          "cache_creation_input_tokens": 1048,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1048
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 1748,
+        "cacheReadInputTokens": 21173,
+        "cacheCreationInputTokens": 5777,
+        "webSearchRequests": 0,
+        "costUSD": 0.00224193,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 215,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 11,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added `delete_invoice(invoice_id, *, actor)` in `invoicely/services/invoices.py` (soft-deletes drafts only, emits `invoice.deleted`) and re-exported it from `invoicely/__init__.py`.",
+    "ttft_ms": 1371,
+    "type": "result",
+    "duration_ms": 9100,
+    "uuid": "8810574f-f57e-4ec1-b6b2-604a6ad9d603",
+    "ttft_stream_ms": 1370,
+    "time_to_request_ms": 250,
+    "first_content_frame_ms": 1370,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "model": "haiku",
+  "cond": "L200_top",
+  "task": "record_payment",
+  "rep": 1,
+  "attempt": 1,
+  "prompt": "Add `record_payment(invoice_id, amount)` in a new module `invoicely/services/payments.py`. It records a payment against an invoice and returns the `Payment`. `amount` comes from the API as a string like \"12.50\". When the payments cover the invoice total, mark the invoice as paid.\n\nEdit the files directly. When you are done, reply with one short line.",
+  "changed": {
+    "invoicely/__init__.py": "from invoicely.services.invoices import get_invoice, list_invoices\nfrom invoicely.services.payments import record_payment\n\n__all__ = [\"get_invoice\", \"list_invoices\", \"record_payment\"]\n",
+    "invoicely/services/payments.py": "import dataclasses\n\nfrom invoicely import auth, clock, events, ids, store\nfrom invoicely.errors import InvalidInput\nfrom invoicely.models import Payment, Status\nfrom invoicely.money import Money\n\n\ndef record_payment(invoice_id: str, amount: str, *, actor: str) -> Payment:\n    \"\"\"Record a payment on an invoice and mark it paid once payments cover its total.\n\n    Partial payments are allowed. Overpayments are accepted here and handled\n    manually by finance. Paid invoices reject further payments.\n    \"\"\"\n    auth.require(actor, \"payment:record\")\n    invoice = store.get(\"invoice\", invoice_id)\n    if invoice.status is Status.PAID:\n        raise InvalidInput(\"invoice_id\", f\"invoice {invoice_id!r} is already paid\")\n    money = Money.parse(amount, \"amount\")\n    if money.cents == 0:\n        raise InvalidInput(\"amount\", \"must be greater than zero\")\n    payment = Payment(\n        id=ids.new_id(\"pay\"),\n        invoice_id=invoice_id,\n        amount=money,\n        received_at=clock.now(),\n    )\n    store.put(payment)\n    is_paid = invoice.total() <= _amount_paid(invoice_id)\n    if is_paid:\n        store.put(dataclasses.replace(invoice, status=Status.PAID))\n    events.emit(\n        \"payment.recorded\",\n        payment_id=payment.id,\n        invoice_id=invoice_id,\n        amount_cents=money.cents,\n        is_paid=is_paid,\n    )\n    return payment\n\n\ndef _amount_paid(invoice_id: str) -> Money:\n    total = Money.zero()\n    for payment in store.find(\"payment\", invoice_id=invoice_id):\n        total = total + payment.amount\n    return total\n"
+  },
+  "deleted": [],
+  "response": {
+    "duration_api_ms": 22098,
+    "stop_reason": "end_turn",
+    "session_id": "30fe4691-66fb-411b-95aa-a0ccf35a7649",
+    "total_cost_usd": 0.00590153,
+    "usage": {
+      "input_tokens": 8,
+      "cache_creation_input_tokens": 14309,
+      "cache_read_input_tokens": 33493,
+      "output_tokens": 5408,
+      "output_tokens_details": {
+        "thinking_tokens": 3129
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 14309,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 60,
+          "cache_read_input_tokens": 13165,
+          "cache_creation_input_tokens": 4374,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4374
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage": {
+      "claude-haiku-5-5": {
+        "inputTokens": 8,
+        "outputTokens": 5408,
+        "cacheReadInputTokens": 33493,
+        "cacheCreationInputTokens": 14309,
+        "webSearchRequests": 0,
+        "costUSD": 0.00590153,
+        "contextWindow": 1000000,
+        "maxOutputTokens": 128000,
+        "thinkingTokens": 3129,
+        "canonicalModel": "claude-haiku-5-5",
+        "provider": "firstParty",
+        "costBasis": "list"
+      }
+    },
+    "permission_denials": [],
+    "terminal_reason": "completed",
+    "fast_mode_state": "off",
+    "fast_mode_disabled_reason": "sdk_opt_in_required",
+    "subagent_stats": {
+      "spawned": 0,
+      "requested": {
+        "background": 0,
+        "foreground": 0,
+        "unset": 0
+      },
+      "started_in_background": 0,
+      "max_depth": 0,
+      "spawned_by_subagents": 0,
+      "completed": 0,
+      "failed": 0,
+      "killed": {
+        "parent": 0,
+        "user": 0,
+        "system": 0
+      },
+      "refused": {
+        "depth_limit": 0,
+        "concurrency_limit": 0,
+        "budget": 0
+      },
+      "by_type": {}
+    },
+    "safety_stops": 0,
+    "is_error": false,
+    "num_turns": 16,
+    "subtype": "success",
+    "api_error_status": null,
+    "result": "Added `record_payment` in `invoicely/services/payments.py` and re-exported it from `invoicely/__init__.py`; I haven't run tests (I can't execute code here).",
+    "ttft_ms": 1308,
+    "type": "result",
+    "duration_ms": 22425,
+    "uuid": "0b07567f-354b-434d-be34-39b5e747507e",
+    "ttft_stream_ms": 1022,
+    "time_to_request_ms": 271,
+    "first_content_frame_ms": 1022,
+    "queued_turn_count": 0,
+    "result_index": 0
+  }
+}
